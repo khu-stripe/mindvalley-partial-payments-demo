@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindvalley Mastery Program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Landing: Choose Flow -->
+    <section id="landing-section" class="landing-section">
+      <div class="hero-bg"></div>
+      <div class="container">
+        <div class="badge">Limited Enrollment</div>
+        <h1 class="product-title">Mastery Program</h1>
+        <p class="product-subtitle">
+          A transformative 12-month journey into peak performance, mindfulness, and conscious leadership.
+        </p>
+        <div class="price-display">
+          <span class="price-amount">$5,000</span>
+          <span class="price-detail">USD + applicable tax</span>
+        </div>
+
+        <div class="flow-selector">
+          <button class="flow-card" id="flow-new-btn">
+            <div class="flow-card-icon">&#9733;</div>
+            <div class="flow-card-title">New Purchase</div>
+            <div class="flow-card-desc">Enroll now and choose how much to pay upfront</div>
+          </button>
+          <button class="flow-card" id="flow-existing-btn">
+            <div class="flow-card-icon">&#8634;</div>
+            <div class="flow-card-title">Continue Payment</div>
+            <div class="flow-card-desc">Pay remaining balance on an existing invoice</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flow 1, Step 1: Customer Info + Address -->
+    <section id="new-info-section" class="form-section hidden">
+      <div class="container">
+        <button class="back-button" data-back="landing">&larr; Back</button>
+        <div class="form-layout">
+          <div class="form-left">
+            <h2 class="section-heading">Your Details</h2>
+            <p class="section-desc">We need your billing address to calculate applicable tax before payment.</p>
+            <div class="form-group">
+              <input type="email" id="customer-email" placeholder="Email address" required />
+            </div>
+            <div id="address-element"></div>
+            <button id="calculate-tax-btn" class="cta-button" disabled>
+              <span id="calculate-tax-btn-text">Next Step</span>
+              <div class="spinner hidden" id="tax-spinner"></div>
+            </button>
+            <div id="address-message" class="payment-message"></div>
+          </div>
+          <div class="form-right">
+            <div class="order-summary-card">
+              <div class="tracker-title">Order Summary</div>
+              <div class="invoice-summary">
+                <span class="label">Mindvalley Mastery Program</span>
+                <span class="value">$5,000.00</span>
+              </div>
+              <div class="invoice-summary" id="tax-line">
+                <span class="label" id="tax-label">Tax</span>
+                <span class="value" id="tax-amount">Pending address</span>
+              </div>
+              <div class="invoice-summary total-line">
+                <span class="label">Total</span>
+                <span class="value" id="preview-total">Pending address</span>
+              </div>
+              <div class="tax-note" id="tax-note">Tax is calculated based on your billing address.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flow 1, Step 2: Choose Initial Payment Amount -->
+    <section id="new-amount-section" class="form-section hidden">
+      <div class="container">
+        <button class="back-button" data-back="new-info">&larr; Back</button>
+        <div class="form-layout">
+          <div class="form-left">
+            <h2 class="section-heading">Choose Your Payment</h2>
+            <p class="section-desc">Pay at least $1,000 now. You can pay the rest later using your invoice ID.</p>
+            <div class="slider-container">
+              <div class="slider-header">
+                <span class="slider-label">Payment amount</span>
+                <span class="slider-value" id="initial-amount-display">$1,000.00</span>
+              </div>
+              <input type="range" id="initial-amount-slider" min="100000" max="500000" step="5000" value="100000" />
+              <div class="slider-bounds">
+                <span>$1,000 minimum</span>
+                <span id="slider-max-label">$5,000 full</span>
+              </div>
+            </div>
+            <div class="amount-breakdown" id="initial-breakdown">
+              <div class="breakdown-row">
+                <span>Paying now</span>
+                <span id="paying-now">$1,000.00</span>
+              </div>
+              <div class="breakdown-row remaining">
+                <span>Remaining after</span>
+                <span id="remaining-after">$4,000.00</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-right">
+            <div class="payment-card">
+              <h3 class="card-title">Payment</h3>
+              <p class="card-subtitle" id="initial-payment-subtitle">Pay $1,000.00 now</p>
+              <div id="initial-express-checkout"></div>
+              <div class="separator" id="initial-separator"><span>or pay with card</span></div>
+              <div id="initial-payment-element"></div>
+              <button id="initial-pay-btn" class="pay-button" disabled>
+                <span id="initial-pay-btn-text">Pay $1,000.00</span>
+                <div class="spinner hidden" id="initial-pay-spinner"></div>
+              </button>
+              <div id="initial-payment-message" class="payment-message"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flow 2: Lookup Invoice -->
+    <section id="lookup-section" class="form-section hidden">
+      <div class="container">
+        <button class="back-button" data-back="landing">&larr; Back</button>
+        <div class="lookup-layout">
+          <h2 class="section-heading">Continue Payment</h2>
+          <p class="section-desc">Enter your invoice ID to view your remaining balance and make a payment.</p>
+          <div class="lookup-input-row">
+            <input type="text" id="invoice-id-input" placeholder="Invoice ID (e.g. in_1ABC...)" />
+            <button id="lookup-btn" class="cta-button">
+              <span id="lookup-btn-text">Look Up</span>
+              <div class="spinner hidden" id="lookup-spinner"></div>
+            </button>
+          </div>
+          <div id="lookup-message" class="payment-message"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flow 2: Pay Remaining -->
+    <section id="subsequent-section" class="form-section hidden">
+      <div class="container">
+        <button class="back-button" data-back="lookup">&larr; Back to lookup</button>
+        <div class="form-layout">
+          <div class="form-left">
+            <div class="invoice-detail-card" id="invoice-detail-card"></div>
+            <div class="slider-container" id="subsequent-slider-container">
+              <div class="slider-header">
+                <span class="slider-label">Payment amount</span>
+                <span class="slider-value" id="subsequent-amount-display">$500.00</span>
+              </div>
+              <input type="range" id="subsequent-amount-slider" min="50000" max="500000" step="5000" value="50000" />
+              <div class="slider-bounds">
+                <span>$500 minimum</span>
+                <span id="subsequent-slider-max-label">Remaining</span>
+              </div>
+            </div>
+            <div class="fixed-amount-notice hidden" id="fixed-amount-notice">
+              <p>Remaining balance is under $500. Full remaining amount will be charged.</p>
+            </div>
+          </div>
+          <div class="form-right">
+            <div class="payment-card">
+              <h3 class="card-title">Make Payment</h3>
+              <p class="card-subtitle" id="subsequent-payment-subtitle">Pay toward your invoice</p>
+              <div id="subsequent-express-checkout"></div>
+              <div class="separator" id="subsequent-separator"><span>or pay with card</span></div>
+              <div id="subsequent-payment-element"></div>
+              <button id="subsequent-pay-btn" class="pay-button" disabled>
+                <span id="subsequent-pay-btn-text">Pay</span>
+                <div class="spinner hidden" id="subsequent-pay-spinner"></div>
+              </button>
+              <div id="subsequent-payment-message" class="payment-message"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Section -->
+    <section id="success-section" class="success-section hidden">
+      <div class="container">
+        <div class="success-content">
+          <div class="success-icon">&#10003;</div>
+          <h2 id="success-title">Payment Complete</h2>
+          <p id="success-message"></p>
+          <div class="invoice-id-display" id="invoice-id-display"></div>
+          <div id="invoice-link-container"></div>
+          <button id="pay-more-btn" class="cta-button hidden">Pay More on This Invoice</button>
+          <button id="restart-btn" class="secondary-button">Back to Home</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="app.js"></script>
+</body>
+</html>
